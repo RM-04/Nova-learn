@@ -1,0 +1,207 @@
+.math-quiz {
+  animation: fadeIn var(--transition-slow) ease;
+}
+
+.quiz-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-8);
+}
+
+.quiz-header h2 {
+  font-size: var(--text-3xl);
+  color: var(--color-primary);
+}
+
+.streak-display {
+  font-size: var(--text-2xl);
+  font-weight: var(--font-bold);
+  padding: var(--space-3) var(--space-6);
+  background: var(--gradient-sunset);
+  color: white;
+  border-radius: var(--radius-xl);
+  box-shadow: 0 5px 15px rgba(255, 107, 107, 0.3);
+}
+
+.question-card {
+  background: var(--gradient-mint);
+  padding: var(--space-12);
+  border-radius: var(--radius-2xl);
+  margin-bottom: var(--space-8);
+  box-shadow: var(--shadow-lg);
+}
+
+.question-text {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-8);
+  margin-bottom: var(--space-10);
+  font-size: 4rem;
+  font-weight: var(--font-bold);
+  color: #333;
+}
+
+.number {
+  background: white;
+  padding: var(--space-5) var(--space-10);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+}
+
+.operation {
+  color: var(--color-primary);
+  font-size: 5rem;
+}
+
+.equals {
+  color: var(--color-primary-dark);
+}
+
+.question-mark {
+  color: var(--color-orange);
+  animation: pulse 1.5s infinite;
+}
+
+.answer-form {
+  display: flex;
+  gap: var(--space-5);
+  justify-content: center;
+  align-items: center;
+}
+
+.answer-input {
+  font-size: var(--text-3xl);
+  font-family: var(--font-family);
+  padding: var(--space-5) var(--space-8);
+  border: 3px solid var(--color-primary);
+  border-radius: var(--radius-lg);
+  width: 200px;
+  text-align: center;
+  font-weight: var(--font-bold);
+  outline: none;
+  transition: all var(--transition-base);
+}
+
+.answer-input:focus {
+  border-color: var(--color-primary-dark);
+  box-shadow: 0 0 20px rgba(102, 126, 234, 0.3);
+  transform: scale(1.05);
+}
+
+.submit-btn {
+  font-size: var(--text-2xl);
+  font-family: var(--font-family);
+  padding: var(--space-5) var(--space-10);
+  background: var(--gradient-primary);
+  color: white;
+  border: none;
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  font-weight: var(--font-bold);
+  transition: all var(--transition-base);
+}
+
+.submit-btn:hover:not(:disabled) {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-primary);
+}
+
+.submit-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.feedback {
+  margin-top: var(--space-8);
+  padding: var(--space-6);
+  border-radius: var(--radius-xl);
+  animation: slideUp var(--transition-slow) ease;
+}
+
+.feedback.success {
+  background: var(--gradient-success);
+  color: white;
+}
+
+.feedback.error {
+  background: var(--gradient-sunset);
+  color: white;
+}
+
+.feedback-message {
+  font-size: var(--text-2xl);
+  font-weight: var(--font-bold);
+  margin-bottom: var(--space-3);
+}
+
+.feedback-detail {
+  font-size: var(--text-xl);
+  margin-bottom: var(--space-4);
+}
+
+.feedback-explanation {
+  margin-top: var(--space-5);
+  padding: var(--space-5);
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: var(--radius-lg);
+}
+
+.feedback-explanation strong {
+  font-size: var(--text-xl);
+  display: block;
+  margin-bottom: var(--space-3);
+}
+
+.feedback-explanation p {
+  font-size: var(--text-lg);
+  line-height: 1.7;
+}
+
+.new-question-btn {
+  display: block;
+  margin: 0 auto;
+  font-size: var(--text-xl);
+  font-family: var(--font-family);
+  padding: var(--space-4) var(--space-10);
+  background: white;
+  color: var(--color-primary);
+  border: 3px solid var(--color-primary);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  font-weight: var(--font-bold);
+  transition: all var(--transition-base);
+}
+
+.new-question-btn:hover {
+  background: var(--color-primary);
+  color: white;
+  transform: scale(1.05);
+}
+
+@media (max-width: 768px) {
+  .question-text {
+    font-size: 2.5rem;
+    gap: var(--space-4);
+  }
+
+  .number {
+    padding: var(--space-4) var(--space-6);
+  }
+
+  .answer-input {
+    width: 150px;
+    font-size: var(--text-2xl);
+  }
+
+  .submit-btn {
+    font-size: var(--text-xl);
+    padding: var(--space-4) var(--space-6);
+  }
+
+  .quiz-header {
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+}
