@@ -1,7 +1,7 @@
 import { useCallback } from "react";
 import { useOutletContext } from "react-router";
-import MathQuiz from "~/components/MathQuiz";
-import type { MathQuestion } from "~/types";
+import Quiz from "~/components/Quiz";
+import type { Question } from "~/types";
 
 interface AppContext {
   points: number;
@@ -12,23 +12,37 @@ interface AppContext {
 export default function QuizRoute() {
   const { addPoints } = useOutletContext<AppContext>();
 
-  const handleGetExplanation = useCallback(
-    async (question: MathQuestion): Promise<string> => {
-      const res = await fetch("/api/explain", {
+  const handleFetchQuestion = useCallback(
+    async (topic: string): Promise<Question> => {
+      const res = await fetch("/api/question", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ question }),
+        body: JSON.stringify({ topic }),
       });
       const data = await res.json();
-      return data.explanation ?? "Continue de t'entra\u00eener, tu vas y arriver !";
+      return data.question;
+    },
+    []
+  );
+
+  const handleAskHint = useCallback(
+    async (question: string, topic: string, message: string): Promise<string> => {
+      const res = await fetch("/api/hint", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ question, topic, message }),
+      });
+      const data = await res.json();
+      return data.reply ?? "Je n'ai pas pu répondre.";
     },
     []
   );
 
   return (
-    <MathQuiz
+    <Quiz
       addPoints={addPoints}
-      onGetExplanation={handleGetExplanation}
+      onFetchQuestion={handleFetchQuestion}
+      onAskHint={handleAskHint}
     />
   );
 }

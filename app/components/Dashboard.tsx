@@ -6,16 +6,16 @@ export default function Dashboard({ points, badges }: DashboardProps) {
     <div className="dashboard">
       <div className="welcome-section">
         <h2>{"Bienvenue dans ton espace d\u2019apprentissage ! \ud83c\udf89"}</h2>
-        <p>{"Choisis une activit\u00e9 pour commencer :"}</p>
+        <p>{"Choisis une activité pour commencer :"}</p>
       </div>
 
       <div className="activity-cards">
         <div className="activity-card quiz-card">
           <div className="card-icon">{"\ud83c\udfae"}</div>
-          <h3>Quiz de Maths</h3>
-          <p>{"R\u00e9sous des probl\u00e8mes amusants et gagne des points !"}</p>
+          <h3>Quiz Multi-sujets</h3>
+          <p>{"Maths, français, sciences, géographie, histoire... Choisis ton sujet et teste tes connaissances !"}</p>
           <div className="card-stats">
-            <span>{"\u2b50 +10 points par bonne r\u00e9ponse"}</span>
+            <span>{"\u2b50 +10 points par bonne réponse"}</span>
           </div>
         </div>
 
@@ -24,7 +24,7 @@ export default function Dashboard({ points, badges }: DashboardProps) {
           <h3>Parle avec Nova</h3>
           <p>{"Pose tes questions \u00e0 ton assistant IA personnel !"}</p>
           <div className="card-stats">
-            <span>{"\ud83d\udcac Aide personnalis\u00e9e"}</span>
+            <span>{"\ud83d\udcac Aide personnalisée"}</span>
           </div>
         </div>
       </div>
@@ -42,7 +42,7 @@ export default function Dashboard({ points, badges }: DashboardProps) {
           </div>
           <div className="stat-card">
             <div className="stat-value">{Math.floor(points / 10)}</div>
-            <div className="stat-label">{"Questions r\u00e9ussies"}</div>
+            <div className="stat-label">{"Questions réussies"}</div>
           </div>
         </div>
       </div>

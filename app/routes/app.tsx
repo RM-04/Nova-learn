@@ -9,8 +9,8 @@ export default function AppLayout() {
   const addPoints = (pts: number) => {
     const newPoints = points + pts;
     setPoints(newPoints);
-    if (newPoints >= 50 && !badges.includes("\ud83c\udf1f D\u00e9butant")) {
-      setBadges((prev) => [...prev, "\ud83c\udf1f D\u00e9butant"]);
+    if (newPoints >= 50 && !badges.includes("\ud83c\udf1f Débutant")) {
+      setBadges((prev) => [...prev, "\ud83c\udf1f Débutant"]);
     }
     if (newPoints >= 100 && !badges.includes("\u2b50 Expert")) {
       setBadges((prev) => [...prev, "\u2b50 Expert"]);
@@ -39,7 +39,7 @@ export default function AppLayout() {
           {"\ud83c\udfe0 Accueil"}
         </NavLink>
         <NavLink to="/app/quiz" className={({ isActive }) => (isActive ? "active" : "")}>
-          {"\ud83c\udfae Quiz Maths"}
+          {"\ud83c\udfae Quiz"}
         </NavLink>
         <NavLink to="/app/chat" className={({ isActive }) => (isActive ? "active" : "")}>
           {"\ud83e\udd16 Nova (IA)"}

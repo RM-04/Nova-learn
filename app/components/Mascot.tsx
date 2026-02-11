@@ -10,7 +10,7 @@ export default function Mascot({ studentName, points, onSendMessage }: MascotCom
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
       type: "bot",
-      text: `Salut ${studentName} ! \ud83d\udc4b Je suis Nova, ton assistant IA personnel ! Je suis l\u00e0 pour t\u2019aider avec tes questions. N\u2019h\u00e9site pas \u00e0 me demander ce que tu veux apprendre !`,
+      text: `Salut ${studentName} ! \ud83d\udc4b Je suis Nova, ton assistant IA personnel ! Je suis l\u00e0 pour t\u2019aider avec tes questions. N\u2019hésite pas \u00e0 me demander ce que tu veux apprendre !`,
       timestamp: new Date(),
     },
   ]);
@@ -35,11 +35,11 @@ export default function Mascot({ studentName, points, onSendMessage }: MascotCom
     try {
       const botResponse = onSendMessage
         ? await onSendMessage(currentInput)
-        : "Je ne suis pas connect\u00e9 pour le moment. R\u00e9essaie plus tard !";
+        : "Je ne suis pas connecté pour le moment. Réessaie plus tard !";
       setMessages((prev) => [...prev, { type: "bot", text: botResponse, timestamp: new Date() }]);
     } catch (error) {
       console.error("Error getting AI response:", error);
-      setMessages((prev) => [...prev, { type: "bot", text: "Oups ! J\u2019ai un petit souci. Peux-tu r\u00e9essayer ta question ?", timestamp: new Date() }]);
+      setMessages((prev) => [...prev, { type: "bot", text: "Oups ! J\u2019ai un petit souci. Peux-tu réessayer ta question ?", timestamp: new Date() }]);
     } finally {
       setIsTyping(false);
     }
@@ -59,7 +59,7 @@ export default function Mascot({ studentName, points, onSendMessage }: MascotCom
         <div className="mascot-info">
           <h3>Nova - Ton Assistant IA</h3>
           <p className="mascot-status">
-            {isTyping ? "\u270d\ufe0f En train d\u2019\u00e9crire..." : "\ud83d\udc9a En ligne"}
+            {isTyping ? "\u270d\ufe0f En train d\u2019écrire..." : "\ud83d\udc9a En ligne"}
           </p>
         </div>
       </div>

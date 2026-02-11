@@ -19,14 +19,14 @@ export default function ChatRoute() {
         body: JSON.stringify({ message, points }),
       });
       const data = await res.json();
-      return data.reply ?? "Je n'ai pas pu r\u00e9pondre.";
+      return data.reply ?? "Je n'ai pas pu répondre.";
     },
     [points]
   );
 
   return (
     <Mascot
-      studentName={"\u00c9l\u00e8ve"}
+      studentName={"\u00c9lève"}
       points={points}
       onSendMessage={handleSendMessage}
     />

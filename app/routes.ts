@@ -13,5 +13,6 @@ export default [
     route("app/chat", "routes/app.chat.tsx"),
   ]),
   route("api/chat", "routes/api.chat.tsx"),
-  route("api/explain", "routes/api.explain.tsx"),
+  route("api/question", "routes/api.question.tsx"),
+  route("api/hint", "routes/api.hint.tsx"),
 ] satisfies RouteConfig;

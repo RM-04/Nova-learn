@@ -56,11 +56,11 @@ export default function Home() {
         <div className="features-grid">
           <div className="feature-card animate-in">
             <span className="feature-icon">{"\ud83c\udfae"}</span>
-            <h3>Quiz de Maths</h3>
+            <h3>Quiz Multi-sujets</h3>
             <p>
-              Des exercices d'addition, soustraction et multiplication adaptes
-              au niveau de chaque enfant. Gagne des points a chaque bonne
-              reponse !
+              Maths, français, sciences, géographie, histoire et culture
+              générale : des questions générées par l'IA et adaptées \u00e0 ton
+              niveau. Gagne des points \u00e0 chaque bonne réponse !
             </p>
           </div>
 

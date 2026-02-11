@@ -1,9 +1,16 @@
-export interface MathQuestion {
-  num1: number;
-  num2: number;
-  operation: string;
-  operationName: string;
-  answer: number;
+export interface Topic {
+  id: string;
+  name: string;
+  icon: string;
+  gradient: string;
+}
+
+export interface Question {
+  text: string;
+  choices: string[];
+  correctIndex: number;
+  topic: string;
+  hint: string;
 }
 
 export interface QuizFeedback {
@@ -28,10 +35,6 @@ export interface Badge {
 export interface DashboardProps {
   points: number;
   badges: string[];
-}
-
-export interface MathQuizProps {
-  addPoints: (pts: number) => void;
 }
 
 export interface MascotProps {
